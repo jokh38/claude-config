@@ -1,0 +1,50 @@
+{
+  "version": 2,
+  "plugins": {
+    "claude-hud@claude-hud": [
+      {
+        "scope": "user",
+        "installPath": "/home/vscode/.claude/plugins/cache/claude-hud/claude-hud/0.0.6",
+        "version": "0.0.6",
+        "installedAt": "2026-01-24T06:37:33.825Z",
+        "lastUpdated": "2026-01-24T06:37:33.825Z"
+      }
+    ],
+    "claude-mem@thedotmack": [
+      {
+        "scope": "user",
+        "installPath": "/home/vscode/.claude/plugins/cache/thedotmack/claude-mem/9.0.5",
+        "version": "9.0.5",
+        "installedAt": "2026-01-15T06:39:06.581Z",
+        "lastUpdated": "2026-01-15T06:39:06.581Z"
+      }
+    ],
+    "prothesis@epistemic-protocols": [
+      {
+        "scope": "user",
+        "installPath": "/home/vscode/.claude/plugins/cache/epistemic-protocols/prothesis/2.5.1",
+        "version": "2.5.1",
+        "installedAt": "2026-01-15T06:40:09.406Z",
+        "lastUpdated": "2026-01-15T06:40:09.406Z"
+      }
+    ],
+    "syneidesis@epistemic-protocols": [
+      {
+        "scope": "user",
+        "installPath": "/home/vscode/.claude/plugins/cache/epistemic-protocols/syneidesis/2.4.1",
+        "version": "2.4.1",
+        "installedAt": "2026-01-15T06:40:16.681Z",
+        "lastUpdated": "2026-01-15T06:40:16.681Z"
+      }
+    ],
+    "hermeneia@epistemic-protocols": [
+      {
+        "scope": "user",
+        "installPath": "/home/vscode/.claude/plugins/cache/epistemic-protocols/hermeneia/1.1.1",
+        "version": "1.1.1",
+        "installedAt": "2026-01-15T06:40:22.665Z",
+        "lastUpdated": "2026-01-15T06:40:22.665Z"
+      }
+    ]
+  }
+}

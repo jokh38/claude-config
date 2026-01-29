@@ -1,0 +1,59 @@
+{
+  "env": {
+    "ANTHROPIC_AUTH_TOKEN": "323bf1cce09b4f52a9e54301f4e04a53.M62eGNEM0S66aDcG",
+    "ANTHROPIC_BASE_URL": "https://api.z.ai/api/anthropic",
+    "API_TIMEOUT_MS": "3000000",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+  },
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Skill(zeroshot)",
+      "Bash(~/.claude/skills/zeroshot/zeroshot-monitor.sh:*)",
+      "Bash(cat:*)",
+      "Bash(npm config get:*)",
+      "Bash(claude:*)",
+      "Bash(env:*)"
+    ],
+    "defaultMode": "plan"
+  },
+  "model": "opus",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /home/vscode/.local/share/claude/hooks/git-commit-interceptor.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/vscode/.claude/hooks/block-ask-user-question.py"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/vscode/.claude/hooks/block-dangerous-git.py"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash -c '\"/home/vscode/.bun/bin/bun\" \"$(ls -td ~/.claude/plugins/cache/claude-hud/claude-hud/*/ 2>/dev/null | head -1)src/index.ts\"'"
+  },
+  "enabledPlugins": {
+    "claude-hud@claude-hud": true
+  }
+}

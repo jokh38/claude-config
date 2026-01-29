@@ -1,0 +1,270 @@
+timestamp: 2026-01-07T05:24:57.176338+00:00
+workspace: /home/vscode/.claude/skills/pydantic_toon
+summary:
+  files_analyzed: 10
+  total_issues: 28
+  quality_score: 75
+    [8]
+    - cdscan
+    - cdqa
+    - ruff
+    - ty
+    - semgrep
+    - complexipy
+    - skylos
+    - pattern_analyzer
+codebase_structure:
+  codebase_summary:
+    total_files: 10
+    total_functions: 47
+    total_classes: 15
+    total_symbols: 0
+    primary_language: python
+  structure_analysis:
+      [10] {path, language, functions, classes, imports, docstring, entry_point, calls}
+      examples/__init__.py | python | [] | [] | {} | Example scripts for pydantic_toon. | None | []
+      examples/example_2_dict.py | python | [{'name': 'main', 'line': 26, 'params': [], 'complexity': 2, 'nesting_depth': 1}] | [] | {'stdlib': ['pathlib', 'sys'], 'external': ['pydantic_toon']} | Example: Converting dictionary to TOON | {'type': 'main_block', 'line': 83} | [{'caller': 'main', 'callee': 'create_formatter'}, {'caller': 'main', 'callee': 'print'}, {'caller': 'main', 'callee': 'formatter.format_from_dict'}]
+      examples/example_1_basic.py | python | [{'name': 'main', 'line': 18, 'params': [], 'complexity': 3, 'nesting_depth': 1}] | [] | {'stdlib': ['pathlib', 'sys'], 'external': ['pydantic_toon']} | Example: Generating TOON from LLM response | {'type': 'main_block', 'line': 59} | [{'caller': 'main', 'callee': 'create_formatter'}, {'caller': 'main', 'callee': 'print'}, {'caller': 'main', 'callee': 'model.arrays.keys'}, {'caller': 'main', 'callee': 'list'}, {'caller': 'main', 'callee': 'formatter.format_from_llm'}, {'caller': 'main', 'callee': 'len'}]
+      tests/test_models.py | python | [{'name': 'test_valid_header', 'line': 24, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_header_defaults', 'line': 30, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_valid_metadata', 'line': 40, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_negative_array_length', 'line': 46, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_zero_array_length', 'line': 51, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_negative_field_count', 'line': 56, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_valid_field', 'line': 65, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_field_with_string_type', 'line': 72, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_field_defaults', 'line': 77, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_invalid_field_name', 'line': 82, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_invalid_field_type', 'line': 87, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_valid_array', 'line': 96, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_array_length_mismatch', 'line': 112, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_duplicate_field_names', 'line': 124, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_field_count_mismatch', 'line': 137, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_field_type_mismatch', 'line': 154, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_valid_float_field', 'line': 169, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_to_toon_dict', 'line': 181, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_valid_document', 'line': 201, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_document_with_arrays', 'line': 209, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_invalid_array_name', 'line': 228, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_to_toon_dict', 'line': 242, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_exception_creation', 'line': 270, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_exception_raising', 'line': 275, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_field_types', 'line': 284, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'test_field_type_comparison', 'line': 292, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}] | [{'name': 'TestToonHeader', 'line': 21, 'methods': ['test_valid_header', 'test_header_defaults']}, {'name': 'TestToonMetadata', 'line': 37, 'methods': ['test_valid_metadata', 'test_negative_array_length', 'test_zero_array_length', 'test_negative_field_count']}, {'name': 'TestToonFieldDefinition', 'line': 62, 'methods': ['test_valid_field', 'test_field_with_string_type', 'test_field_defaults', 'test_invalid_field_name', 'test_invalid_field_type']}, {'name': 'TestToonArray', 'line': 93, 'methods': ['test_valid_array', 'test_array_length_mismatch', 'test_duplicate_field_names', 'test_field_count_mismatch', 'test_field_type_mismatch', 'test_valid_float_field', 'test_to_toon_dict']}, {'name': 'TestToonDocument', 'line': 198, 'methods': ['test_valid_document', 'test_document_with_arrays', 'test_invalid_array_name', 'test_to_toon_dict']}, {'name': 'TestToonFormatError', 'line': 267, 'methods': ['test_exception_creation', 'test_exception_raising']}, {'name': 'TestFieldType', 'line': 281, 'methods': ['test_field_types', 'test_field_type_comparison']}] | {'external': ['pydantic', 'pydantic_toon', 'pytest']} | Unit tests for pydantic_toon models. | None | [{'caller': 'test_valid_header', 'callee': 'ToonHeader'}, {'caller': 'test_header_defaults', 'callee': 'ToonHeader'}, {'caller': 'test_valid_metadata', 'callee': 'ToonMetadata'}, {'caller': 'test_negative_array_length', 'callee': 'ToonMetadata'}, {'caller': 'test_negative_array_length', 'callee': 'pytest.raises'}, {'caller': 'test_zero_array_length', 'callee': 'ToonMetadata'}, {'caller': 'test_zero_array_length', 'callee': 'pytest.raises'}, {'caller': 'test_negative_field_count', 'callee': 'ToonMetadata'}, {'caller': 'test_negative_field_count', 'callee': 'pytest.raises'}, {'caller': 'test_valid_field', 'callee': 'ToonFieldDefinition'}, {'caller': 'test_field_with_string_type', 'callee': 'ToonFieldDefinition'}, {'caller': 'test_field_defaults', 'callee': 'ToonFieldDefinition'}, {'caller': 'test_invalid_field_name', 'callee': 'ToonFieldDefinition'}, {'caller': 'test_invalid_field_name', 'callee': 'pytest.raises'}, {'caller': 'test_invalid_field_type', 'callee': 'ToonFieldDefinition'}, {'caller': 'test_invalid_field_type', 'callee': 'pytest.raises'}, {'caller': 'test_valid_array', 'callee': 'ToonFieldDefinition'}, {'caller': 'test_valid_array', 'callee': 'ToonMetadata'}, {'caller': 'test_valid_array', 'callee': 'ToonArray'}, {'caller': 'test_valid_array', 'callee': 'len'}, {'caller': 'test_array_length_mismatch', 'callee': 'ToonFieldDefinition'}, {'caller': 'test_array_length_mismatch', 'callee': 'ToonMetadata'}, {'caller': 'test_array_length_mismatch', 'callee': 'ToonArray'}, {'caller': 'test_array_length_mismatch', 'callee': 'pytest.raises'}, {'caller': 'test_duplicate_field_names', 'callee': 'ToonFieldDefinition'}, {'caller': 'test_duplicate_field_names', 'callee': 'ToonMetadata'}, {'caller': 'test_duplicate_field_names', 'callee': 'ToonArray'}, {'caller': 'test_duplicate_field_names', 'callee': 'pytest.raises'}, {'caller': 'test_field_count_mismatch', 'callee': 'ToonFieldDefinition'}, {'caller': 'test_field_count_mismatch', 'callee': 'ToonMetadata'}, {'caller': 'test_field_count_mismatch', 'callee': 'ToonArray'}, {'caller': 'test_field_count_mismatch', 'callee': 'pytest.raises'}, {'caller': 'test_field_type_mismatch', 'callee': 'ToonFieldDefinition'}, {'caller': 'test_field_type_mismatch', 'callee': 'ToonMetadata'}, {'caller': 'test_field_type_mismatch', 'callee': 'ToonArray'}, {'caller': 'test_field_type_mismatch', 'callee': 'pytest.raises'}, {'caller': 'test_valid_float_field', 'callee': 'ToonFieldDefinition'}, {'caller': 'test_valid_float_field', 'callee': 'ToonMetadata'}, {'caller': 'test_valid_float_field', 'callee': 'ToonArray'}, {'caller': 'test_valid_float_field', 'callee': 'len'}, {'caller': 'test_to_toon_dict', 'callee': 'ToonFieldDefinition'}, {'caller': 'test_to_toon_dict', 'callee': 'ToonMetadata'}, {'caller': 'test_to_toon_dict', 'callee': 'ToonHeader'}, {'caller': 'test_to_toon_dict', 'callee': 'doc.to_toon_dict'}, {'caller': 'test_to_toon_dict', 'callee': 'ToonDocument'}, {'caller': 'test_to_toon_dict', 'callee': 'array.to_toon_dict'}, {'caller': 'test_to_toon_dict', 'callee': 'ToonArray'}, {'caller': 'test_valid_document', 'callee': 'ToonDocument'}, {'caller': 'test_valid_document', 'callee': 'ToonHeader'}, {'caller': 'test_document_with_arrays', 'callee': 'ToonFieldDefinition'}, {'caller': 'test_document_with_arrays', 'callee': 'ToonMetadata'}, {'caller': 'test_document_with_arrays', 'callee': 'ToonArray'}, {'caller': 'test_document_with_arrays', 'callee': 'ToonHeader'}, {'caller': 'test_document_with_arrays', 'callee': 'ToonDocument'}, {'caller': 'test_document_with_arrays', 'callee': 'len'}, {'caller': 'test_invalid_array_name', 'callee': 'ToonFieldDefinition'}, {'caller': 'test_invalid_array_name', 'callee': 'ToonMetadata'}, {'caller': 'test_invalid_array_name', 'callee': 'pytest.raises'}, {'caller': 'test_invalid_array_name', 'callee': 'ToonArray'}, {'caller': 'test_invalid_array_name', 'callee': 'ToonHeader'}, {'caller': 'test_invalid_array_name', 'callee': 'ToonDocument'}, {'caller': 'test_exception_creation', 'callee': 'str'}, {'caller': 'test_exception_creation', 'callee': 'ToonFormatError'}, {'caller': 'test_exception_raising', 'callee': 'ToonFormatError'}, {'caller': 'test_exception_raising', 'callee': 'pytest.raises'}]
+      tests/conftest.py | python | [] | [] | {'stdlib': ['pathlib', 'sys']} | Pytest configuration for pydantic_toon. | None | []
+      tests/__init__.py | python | [] | [] | {} | Test package for pydantic_toon. | None | []
+      src/pydantic_toon/formatter.py | python | [{'name': '__init__', 'line': 27, 'params': ['self', 'client'], 'complexity': 2, 'nesting_depth': 3}, {'name': 'format_from_llm', 'line': 48, 'params': ['self'], 'complexity': 4, 'nesting_depth': 3}, {'name': '_extract_from_llm', 'line': 87, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': '_generate_validation_error', 'line': 106, 'params': ['self'], 'complexity': 2, 'nesting_depth': 3}, {'name': 'format_from_dict', 'line': 126, 'params': ['self'], 'complexity': 3, 'nesting_depth': 3}, {'name': 'stream_to_toon', 'line': 157, 'params': ['client'], 'complexity': 6, 'nesting_depth': 1}, {'name': 'create_formatter', 'line': 212, 'params': [], 'complexity': 3, 'nesting_depth': 1}] | [{'name': 'ToonFormatter', 'line': 17, 'methods': ['__init__', 'format_from_llm', '_extract_from_llm', '_generate_validation_error', 'format_from_dict']}] | {'stdlib': ['typing'], 'external': ['instructor', 'pydantic']} | None | None | [{'caller': '__init__', 'callee': 'ImportError'}, {'caller': 'format_from_llm', 'callee': 'ToonFormatError'}, {'caller': 'format_from_llm', 'callee': 'self._generate_validation_error'}, {'caller': 'format_from_llm', 'callee': 'self._extract_from_llm'}, {'caller': 'format_from_llm', 'callee': 'pydantic_to_toon'}, {'caller': '_extract_from_llm', 'callee': 'self.client.chat.completions.create'}, {'caller': '_generate_validation_error', 'callee': 'error_messages.append'}, {'caller': '_generate_validation_error', 'callee': 'str'}, {'caller': '_generate_validation_error', 'callee': 'error.errors'}, {'caller': '_generate_validation_error', 'callee': '" -> ".join'}, {'caller': '_generate_validation_error', 'callee': '"\\n".join'}, {'caller': 'format_from_dict', 'callee': 'ToonFormatError'}, {'caller': 'format_from_dict', 'callee': 'self._generate_validation_error'}, {'caller': 'format_from_dict', 'callee': 'self.model_class.model_validate'}, {'caller': 'format_from_dict', 'callee': 'pydantic_to_toon'}, {'caller': 'stream_to_toon', 'callee': 'pydantic_to_toon'}, {'caller': 'stream_to_toon', 'callee': 'ToonFormatError'}, {'caller': 'stream_to_toon', 'callee': 'client.chat.completions.create'}, {'caller': 'stream_to_toon', 'callee': 'ImportError'}, {'caller': 'create_formatter', 'callee': 'ToonFormatter'}, {'caller': 'create_formatter', 'callee': 'instructor.from_provider'}, {'caller': 'create_formatter', 'callee': 'ImportError'}]
+      src/pydantic_toon/serializer.py | python | [{'name': 'pydantic_to_toon', 'line': 13, 'params': [], 'complexity': 3, 'nesting_depth': 1}, {'name': 'estimate_token_savings', 'line': 47, 'params': [], 'complexity': 1, 'nesting_depth': 1}] | [] | {'stdlib': ['typing'], 'external': ['models', 'toon_format']} | None | None | [{'caller': 'pydantic_to_toon', 'callee': 'model.to_toon_dict'}, {'caller': 'pydantic_to_toon', 'callee': 'ToonFormatError'}, {'caller': 'pydantic_to_toon', 'callee': 'encode'}, {'caller': 'pydantic_to_toon', 'callee': 'ImportError'}, {'caller': 'estimate_token_savings', 'callee': 'int'}, {'caller': 'estimate_token_savings', 'callee': 'round'}]
+      src/pydantic_toon/__init__.py | python | [] | [] | {} | Pydantic-guided TOON formatter. | None | []
+      src/pydantic_toon/models.py | python | [{'name': 'validate_array_length_positive', 'line': 30, 'params': ['cls', 'v'], 'complexity': 2, 'nesting_depth': 4}, {'name': 'validate_field_count_positive', 'line': 36, 'params': ['cls', 'v'], 'complexity': 2, 'nesting_depth': 4}, {'name': 'validate_snake_case', 'line': 50, 'params': ['cls', 'v'], 'complexity': 2, 'nesting_depth': 4}, {'name': 'no_duplicate_fields', 'line': 64, 'params': ['cls', 'v'], 'complexity': 2, 'nesting_depth': 4}, {'name': 'validate_data_consistency', 'line': 72, 'params': ['cls', 'v', 'info'], 'complexity': 3, 'nesting_depth': 4}, {'name': 'validate_field_count', 'line': 81, 'params': ['cls', 'v', 'info'], 'complexity': 5, 'nesting_depth': 4}, {'name': 'validate_field_types', 'line': 93, 'params': ['cls', 'v', 'info'], 'complexity': 7, 'nesting_depth': 4}, {'name': 'to_toon_dict', 'line': 126, 'params': ['self'], 'complexity': 1, 'nesting_depth': 3}, {'name': 'validate_array_names', 'line': 153, 'params': ['cls', 'v'], 'complexity': 3, 'nesting_depth': 4}, {'name': 'to_toon_dict', 'line': 159, 'params': ['self'], 'complexity': 2, 'nesting_depth': 3}] | [{'name': 'FieldType', 'line': 6, 'methods': []}, {'name': 'ToonHeader', 'line': 16, 'methods': []}, {'name': 'ToonMetadata', 'line': 23, 'methods': []}, {'name': 'ToonFieldDefinition', 'line': 42, 'methods': []}, {'name': 'ToonArray', 'line': 56, 'methods': ['to_toon_dict']}, {'name': 'ToonDocument', 'line': 145, 'methods': ['to_toon_dict']}, {'name': 'ToonFormatError', 'line': 182, 'methods': []}] | {'stdlib': ['enum', 'typing'], 'external': ['pydantic']} | None | None | [{'caller': 'validate_array_length_positive', 'callee': 'ValueError'}, {'caller': 'validate_field_count_positive', 'callee': 'ValueError'}, {'caller': 'validate_snake_case', 'callee': 'v.replace'}, {'caller': 'validate_snake_case', 'callee': 'v.replace("_", "").isalnum'}, {'caller': 'validate_snake_case', 'callee': 'ValueError'}, {'caller': 'no_duplicate_fields', 'callee': 'field_names.count'}, {'caller': 'no_duplicate_fields', 'callee': 'set'}, {'caller': 'no_duplicate_fields', 'callee': 'ValueError'}, {'caller': 'no_duplicate_fields', 'callee': 'len'}, {'caller': 'validate_data_consistency', 'callee': 'ValueError'}, {'caller': 'validate_data_consistency', 'callee': 'info.data.get'}, {'caller': 'validate_data_consistency', 'callee': 'len'}, {'caller': 'validate_field_count', 'callee': 'enumerate'}, {'caller': 'validate_field_count', 'callee': 'isinstance'}, {'caller': 'validate_field_count', 'callee': 'ValueError'}, {'caller': 'validate_field_count', 'callee': 'info.data.get'}, {'caller': 'validate_field_count', 'callee': 'len'}, {'caller': 'validate_field_types', 'callee': 'type'}, {'caller': 'validate_field_types', 'callee': 'enumerate'}, {'caller': 'validate_field_types', 'callee': 'isinstance'}, {'caller': 'validate_field_types', 'callee': 'row.get'}, {'caller': 'validate_field_types', 'callee': 'type_map.get'}, {'caller': 'validate_field_types', 'callee': 'ValueError'}, {'caller': 'validate_field_types', 'callee': 'info.data.get'}, {'caller': 'to_toon_dict', 'callee': "','.join"}, {'caller': 'to_toon_dict', 'callee': 'toon_dict.update'}, {'caller': 'to_toon_dict', 'callee': 'array_data.to_toon_dict'}, {'caller': 'to_toon_dict', 'callee': 'row.get'}, {'caller': 'to_toon_dict', 'callee': 'self.arrays.items'}, {'caller': 'to_toon_dict', 'callee': 'len'}, {'caller': 'validate_array_names', 'callee': 'v.keys'}, {'caller': 'validate_array_names', 'callee': 'name.replace'}, {'caller': 'validate_array_names', 'callee': 'ValueError'}, {'caller': 'validate_array_names', 'callee': 'name.replace("_", "").isalnum'}]
+      [2] {file, type, line}
+      examples/example_2_dict.py | main_block | 83
+      examples/example_1_basic.py | main_block | 59
+      [7] {path, purpose}
+      examples/__init__.py | Example scripts for pydantic_toon.
+      examples/example_2_dict.py | Example: Converting dictionary to TOON
+      examples/example_1_basic.py | Example: Generating TOON from LLM response
+      tests/test_models.py | Unit tests for pydantic_toon models.
+      tests/conftest.py | Pytest configuration for pydantic_toon.
+      tests/__init__.py | Test package for pydantic_toon.
+      src/pydantic_toon/__init__.py | Pydantic-guided TOON formatter.
+  definition_index:
+  pattern_findings:
+    existing_tests:
+      count: 0
+        [1]
+        - pytest
+    error_handling:
+      language: python
+        [22] {file, line, content}
+        /home/vscode/.claude/skills/pydantic_toon/README.md | 124 | try:
+        /home/vscode/.claude/skills/pydantic_toon/README.md | 155 | try:
+        /home/vscode/.claude/skills/pydantic_toon/examples/example_2_dict.py | 67 | try:
+        /home/vscode/.claude/skills/pydantic_toon/examples/example_1_basic.py | 34 | try:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 55 | /home/vscode/.claude/skills/pydantic_toon/README.md | 124 | try:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 56 | /home/vscode/.claude/skills/pydantic_toon/README.md | 155 | try:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 57 | /home/vscode/.claude/skills/pydantic_toon/examples/example_1_basic.py | 34 | try:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 58 | /home/vscode/.claude/skills/pydantic_toon/examples/example_2_dict.py | 67 | try:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 59 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/serializer.py | 3 | try:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 60 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/serializer.py | 32 | try:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 61 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 4 | try:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 62 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 67 | try:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 63 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 141 | try:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 64 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 186 | try:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 65 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 197 | try:
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/serializer.py | 3 | try:
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/serializer.py | 32 | try:
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 4 | try:
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 67 | try:
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 141 | try:
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 186 | try:
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 197 | try:
+        [46] {file, line, content}
+        /home/vscode/.claude/skills/pydantic_toon/README.md | 34 | raise ValueError('array_length must be positive')
+        /home/vscode/.claude/skills/pydantic_toon/README.md | 50 | raise ValueError(f'Data length mismatch: {len(v)} != {metadata.array_length}')
+        /home/vscode/.claude/skills/pydantic_toon/README.md | 133 | raise ToonFormatError(f"Validation failed: {e}")
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/models.py | 32 | raise ValueError("array_length must be positive")
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/models.py | 38 | raise ValueError("field_count must be positive")
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/models.py | 52 | raise ValueError(f'Field name "{v}" must be alphanumeric with underscores only')
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/models.py | 68 | raise ValueError(f"Duplicate field names: {duplicates}")
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/models.py | 75 | raise ValueError(
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/models.py | 87 | raise ValueError(f"Row {i} must be a dictionary")
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/models.py | 89 | raise ValueError(f"Row {i} has {len(row)} fields, expected {expected_fields}")
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/models.py | 120 | raise ValueError(
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/models.py | 156 | raise ValueError(f'Array name "{name}" must be snake_case')
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 67 | /home/vscode/.claude/skills/pydantic_toon/README.md | 34 | raise ValueError('array_length must be positive')
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 68 | /home/vscode/.claude/skills/pydantic_toon/README.md | 50 | raise ValueError(f'Data length mismatch: {len(v)} != {metadata.array_length}')
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 69 | /home/vscode/.claude/skills/pydantic_toon/README.md | 133 | raise ToonFormatError(f"Validation failed: {e}")
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 70 | /home/vscode/.claude/skills/pydantic_toon/tests/test_models.py | 278 | raise ToonFormatError("Test error")
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 71 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/models.py | 32 | raise ValueError("array_length must be positive")
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 72 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/models.py | 38 | raise ValueError("field_count must be positive")
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 73 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/models.py | 52 | raise ValueError(f'Field name "{v}" must be alphanumeric with underscores only')
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 74 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/models.py | 68 | raise ValueError(f"Duplicate field names: {duplicates}")
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 75 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/models.py | 75 | raise ValueError(
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 76 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/models.py | 87 | raise ValueError(f"Row {i} must be a dictionary")
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 77 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/models.py | 89 | raise ValueError(f"Row {i} has {len(row)} fields, expected {expected_fields}")
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 78 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/models.py | 120 | raise ValueError(
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 79 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/models.py | 156 | raise ValueError(f'Array name "{name}" must be snake_case')
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 80 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/serializer.py | 28 | raise ImportError(
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 81 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/serializer.py | 44 | raise ToonFormatError(f"TOON serialization failed: {e}")
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 82 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 40 | raise ImportError(
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 83 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 81 | raise ToonFormatError(f"Pydantic validation failed:\n{error_msg}")
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 84 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 85 | raise ToonFormatError(f"TOON formatting failed: {e}")
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 85 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 152 | raise ToonFormatError(f"Pydantic validation failed:\n{error_msg}")
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 86 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 154 | raise ToonFormatError(f"TOON formatting failed: {e}")
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 87 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 184 | raise ImportError("Instructor is not installed. Install it with: pip install instructor")
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 88 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 209 | raise ToonFormatError(f"Streaming failed: {e}")
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 89 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 240 | raise ImportError("Instructor is not installed. Install it with: pip install instructor")
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/serializer.py | 28 | raise ImportError(
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/serializer.py | 44 | raise ToonFormatError(f"TOON serialization failed: {e}")
+        /home/vscode/.claude/skills/pydantic_toon/tests/test_models.py | 278 | raise ToonFormatError("Test error")
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 40 | raise ImportError(
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 81 | raise ToonFormatError(f"Pydantic validation failed:\n{error_msg}")
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 85 | raise ToonFormatError(f"TOON formatting failed: {e}")
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 152 | raise ToonFormatError(f"Pydantic validation failed:\n{error_msg}")
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 154 | raise ToonFormatError(f"TOON formatting failed: {e}")
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 184 | raise ImportError("Instructor is not installed. Install it with: pip install instructor")
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 209 | raise ToonFormatError(f"Streaming failed: {e}")
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 240 | raise ImportError("Instructor is not installed. Install it with: pip install instructor")
+        [28] {file, line, content}
+        /home/vscode/.claude/skills/pydantic_toon/README.md | 132 | except ValidationError as e:
+        /home/vscode/.claude/skills/pydantic_toon/README.md | 158 | except Exception:
+        /home/vscode/.claude/skills/pydantic_toon/examples/example_1_basic.py | 55 | except Exception as e:
+        /home/vscode/.claude/skills/pydantic_toon/examples/example_2_dict.py | 79 | except Exception as e:
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/serializer.py | 5 | except ImportError:
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/serializer.py | 41 | except Exception as e:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 91 | /home/vscode/.claude/skills/pydantic_toon/README.md | 132 | except ValidationError as e:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 92 | /home/vscode/.claude/skills/pydantic_toon/README.md | 158 | except Exception:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 93 | /home/vscode/.claude/skills/pydantic_toon/examples/example_2_dict.py | 79 | except Exception as e:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 94 | /home/vscode/.claude/skills/pydantic_toon/examples/example_1_basic.py | 55 | except Exception as e:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 95 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/serializer.py | 5 | except ImportError:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 96 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/serializer.py | 41 | except Exception as e:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 97 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 8 | except ImportError:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 98 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 79 | except ValidationError as e:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 99 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 82 | except ToonFormatError:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 100 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 84 | except Exception as e:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 101 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 150 | except ValidationError as e:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 102 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 153 | except Exception as e:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 103 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 204 | except Exception:
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 104 | /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 208 | except Exception as e:
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 8 | except ImportError:
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 79 | except ValidationError as e:
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 82 | except ToonFormatError:
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 84 | except Exception as e:
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 150 | except ValidationError as e:
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 153 | except Exception as e:
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 204 | except Exception:
+        /home/vscode/.claude/skills/pydantic_toon/src/pydantic_toon/formatter.py | 208 | except Exception as e:
+      total_error_handlers: 96
+    technical_debt:
+      total_count: 5
+      by_type:
+        TODO: 1
+        FIXME: 1
+        HACK: 1
+        XXX: 1
+        NOTE: 1
+        [5] {file, line, content}
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 109 | TODO: 0
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 110 | FIXME: 0
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 111 | HACK: 0
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 112 | XXX: 0
+        /home/vscode/.claude/skills/pydantic_toon/comprehensive_review.toon | 113 | NOTE: 0
+      [50] {caller, callee, file}
+      main | create_formatter | examples/example_2_dict.py
+      main | formatter.format_from_dict | examples/example_2_dict.py
+      main | create_formatter | examples/example_1_basic.py
+      main | model.arrays.keys | examples/example_1_basic.py
+      main | formatter.format_from_llm | examples/example_1_basic.py
+      test_valid_header | ToonHeader | tests/test_models.py
+      test_header_defaults | ToonHeader | tests/test_models.py
+      test_valid_metadata | ToonMetadata | tests/test_models.py
+      test_negative_array_length | ToonMetadata | tests/test_models.py
+      test_negative_array_length | pytest.raises | tests/test_models.py
+      test_zero_array_length | ToonMetadata | tests/test_models.py
+      test_zero_array_length | pytest.raises | tests/test_models.py
+      test_negative_field_count | ToonMetadata | tests/test_models.py
+      test_negative_field_count | pytest.raises | tests/test_models.py
+      test_valid_field | ToonFieldDefinition | tests/test_models.py
+      test_field_with_string_type | ToonFieldDefinition | tests/test_models.py
+      test_field_defaults | ToonFieldDefinition | tests/test_models.py
+      test_invalid_field_name | ToonFieldDefinition | tests/test_models.py
+      test_invalid_field_name | pytest.raises | tests/test_models.py
+      test_invalid_field_type | ToonFieldDefinition | tests/test_models.py
+      test_invalid_field_type | pytest.raises | tests/test_models.py
+      test_valid_array | ToonFieldDefinition | tests/test_models.py
+      test_valid_array | ToonMetadata | tests/test_models.py
+      test_valid_array | ToonArray | tests/test_models.py
+      test_array_length_mismatch | ToonFieldDefinition | tests/test_models.py
+      test_array_length_mismatch | ToonMetadata | tests/test_models.py
+      test_array_length_mismatch | ToonArray | tests/test_models.py
+      test_array_length_mismatch | pytest.raises | tests/test_models.py
+      test_duplicate_field_names | ToonFieldDefinition | tests/test_models.py
+      test_duplicate_field_names | ToonMetadata | tests/test_models.py
+      test_duplicate_field_names | ToonArray | tests/test_models.py
+      test_duplicate_field_names | pytest.raises | tests/test_models.py
+      test_field_count_mismatch | ToonFieldDefinition | tests/test_models.py
+      test_field_count_mismatch | ToonMetadata | tests/test_models.py
+      test_field_count_mismatch | ToonArray | tests/test_models.py
+      test_field_count_mismatch | pytest.raises | tests/test_models.py
+      test_field_type_mismatch | ToonFieldDefinition | tests/test_models.py
+      test_field_type_mismatch | ToonMetadata | tests/test_models.py
+      test_field_type_mismatch | ToonArray | tests/test_models.py
+      test_field_type_mismatch | pytest.raises | tests/test_models.py
+      test_valid_float_field | ToonFieldDefinition | tests/test_models.py
+      test_valid_float_field | ToonMetadata | tests/test_models.py
+      test_valid_float_field | ToonArray | tests/test_models.py
+      test_to_toon_dict | ToonFieldDefinition | tests/test_models.py
+      test_to_toon_dict | ToonMetadata | tests/test_models.py
+      test_to_toon_dict | ToonHeader | tests/test_models.py
+      test_to_toon_dict | doc.to_toon_dict | tests/test_models.py
+      test_to_toon_dict | ToonDocument | tests/test_models.py
+      test_to_toon_dict | array.to_toon_dict | tests/test_models.py
+      test_to_toon_dict | ToonArray | tests/test_models.py
+execution_time_ms: 0
+  [5] {gate, threshold, actual, status}
+  linting_errors | <50 | 27 | PASS
+  type_coverage | >80% | 0% | FAIL
+  security_critical | 0 | 0 | PASS
+  cognitive_complexity | <12 | 0 | PASS
+  dead_code | <5 | 0 | PASS
+  [8] {severity, tool, file, line, issue, snippet, context_before, context_after}
+  ERROR | ruff | examples/example_2_dict.py | 18 | F401: `pydantic_toon.ToonArray` imported but unused |     ToonArray, | ['    ToonDocument,'] | ['    ToonMetadata,']
+  ERROR | ruff | examples/example_2_dict.py | 19 | F401: `pydantic_toon.ToonMetadata` imported but unused |     ToonMetadata, | ['    ToonArray,'] | ['    ToonFieldDefinition,']
+  ERROR | ruff | examples/example_2_dict.py | 20 | F401: `pydantic_toon.ToonFieldDefinition` imported but unused |     ToonFieldDefinition, | ['    ToonMetadata,'] | ['    ToonHeader,']
+  ERROR | ruff | examples/example_2_dict.py | 21 | F401: `pydantic_toon.ToonHeader` imported but unused |     ToonHeader, | ['    ToonFieldDefinition,'] | ['    FieldType,']
+  ERROR | ruff | src/pydantic_toon/formatter.py | 11 | F401: `.models.ToonDocument` imported but unused | from .models import ToonDocument, ToonFormatError | [''] | ['from .serializer import pydantic_to_toon']
+  ERROR | ruff | src/pydantic_toon/models.py | 2 | F401: `typing.Optional` imported but unused | from typing import List, Dict, Any, Optional, Union | ['from pydantic import BaseModel, Field, field_validator'] | ['from enum import Enum']
+  ERROR | ruff | src/pydantic_toon/models.py | 2 | F401: `typing.Union` imported but unused | from typing import List, Dict, Any, Optional, Union | ['from pydantic import BaseModel, Field, field_validator'] | ['from enum import Enum']
+  ERROR | ruff | src/pydantic_toon/serializer.py | 1 | F401: `typing.List` imported but unused | from typing import Dict, Any, List | [] | ['']
+ruff:
+  total: 27
+  auto_fixable: 23
+  severity_counts:
+    error: 12
+    warning: 0
+    info: 15
+ty:
+  total: 0
+  type_coverage: 0%
+  files_checked: 0
+  files_with_errors: 0
+semgrep:
+  total: 0
+  severity_counts:
+    ERROR: 0
+    WARNING: 0
+    INFO: 0
+complexipy:
+  avg_complexity: 0
+  total_functions: 0
+skylos:
+  total_dead_code: 0
+  confidence_level: 60
+  [1]
+  - {"pattern":"docstring_style","variants":[{"style":"Google style","count":3},{"style":"Plain docstrings","count":5}],"recommendation":"Standardize on Plain docstrings"}
+  [2] {theme, file, issue_count, tools, suggested_action, cluster_id}
+  Multiple issues in example_2_dict.py | examples/example_2_dict.py | 4 | ['ruff'] | Review and fix 4 issues in examples/example_2_dict.py | 1
+  Multiple issues in models.py | src/pydantic_toon/models.py | 2 | ['ruff'] | Review and fix 2 issues in src/pydantic_toon/models.py | 2
+recommendations:
+    [1]
+    - {"priority":"high","category":"testing","title":"Low test coverage","description":"Estimated 0.0% test coverage","action":"Add tests to improve coverage"}
+    [1]
+    - {"priority":1,"action":"Run: ruff check --fix .","effort":"2min"}
+    [1]
+    - Add type annotations to reach 80% coverage (currently 0%)

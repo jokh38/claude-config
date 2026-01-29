@@ -1,0 +1,382 @@
+# cdreview.yaml - Centralized configuration for cdreview
+#
+# This file controls all aspects of cdreview behavior, including:
+# - Analysis limits and thresholds
+# - Quality gate criteria
+# - Recommendation triggers
+# - Tool configuration
+# - Output formatting
+#
+# Copy this file to your project root and customize as needed.
+
+# ============================================
+# GLOBAL SETTINGS
+# ============================================
+# These settings control basic cdreview behavior
+
+# Default workspace directory (can be overridden by --workspace CLI flag)
+workspace: "."
+
+# File glob pattern to analyze (can be overridden by --pattern)
+pattern: "**/*.py"
+
+# Primary programming language (can be overridden by --language)
+language: "python"
+
+# User request/context for the analysis (can be overridden by --request)
+user_request: ""
+
+# Enable verbose logging output (can be overridden by --verbose)
+verbose: false
+
+# Filter results to top priority issues only
+filtered: false
+
+# ============================================
+# OUTPUT SETTINGS
+# ============================================
+output:
+  # Output file path (relative to workspace or absolute)
+  # Can be overridden by --output flag
+  path: "comprehensive_review.toon"
+
+  # Report format: heuristic (semantic, default), toon (verbose dump), compact (human-readable)
+  # Can be overridden by --format flag
+  format: "heuristic"
+
+  # Sections to include in the report
+  # Remove any section you don't want
+  sections:
+    - codebase_summary
+    - structure_analysis
+    - definition_index
+    - pattern_findings
+    - code_quality
+    - recommendations
+    - integration_points
+
+  # Detail level: minimal, normal, detailed
+  detail_level: "normal"
+
+# ============================================
+# LIMITS & THRESHOLDS
+# ============================================
+# These settings control the amount of output generated
+
+limits:
+  # cdscan limits
+  max_files: 20              # Maximum number of files to include in results
+  max_hotspots: 15           # Maximum number of complexity hotspots
+  max_apis: 20               # Maximum number of public APIs to list
+  max_search_results: 100     # Maximum search results per pattern
+
+  # cdqa limits
+  max_issues: 50             # Maximum number of issues to display per category
+
+# ============================================
+# QUALITY GATES
+# ============================================
+# Quality gates define pass/fail criteria for the analysis.
+# If a gate fails, it will be reported with the configured severity.
+#
+# Each gate can have:
+#   - threshold: The value to compare against
+#   - operator: less_than, greater_than, or equals
+#   - severity: none, warning, error, or critical
+#
+# Example: threshold: 50, operator: less_than, severity: error
+#   Means: FAIL if actual value >= 50, report as error
+
+quality_gates:
+  linting_errors:
+    threshold: 50            # Maximum allowed linting errors
+    operator: "less_than"   # Fail if actual >= threshold
+    severity: "error"
+
+  type_coverage:
+    threshold: 80            # Minimum percentage required
+    operator: "greater_than" # Fail if actual <= threshold
+    severity: "warning"
+
+  security_critical:
+    threshold: 0             # Maximum allowed critical security issues
+    operator: "equals"
+    severity: "critical"
+
+  cognitive_complexity:
+    threshold: 12            # Maximum allowed cognitive complexity score
+    operator: "less_than"
+    severity: "error"
+
+  dead_code:
+    threshold: 5             # Maximum allowed dead code items
+    operator: "less_than"
+    severity: "warning"
+
+# ============================================
+# RECOMMENDATION TRIGGERS
+# ============================================
+# These control when recommendations are generated and their messages.
+
+recommendation_triggers:
+  # Architecture recommendations
+  complexity_hotspots:
+    threshold: 5             # Generate recommendation if >5 hotspots
+    operator: "greater_than"
+    message: "Refactor {count} complex functions (complexity >10)"
+
+  test_coverage:
+    threshold: 0.5           # 50% ratio threshold
+    operator: "less_than"
+    message: "Increase test coverage: only {test_count} test files for {total_files} source files"
+
+  technical_debt:
+    threshold: 10            # Generate recommendation if >10 TODO/FIXME
+    operator: "greater_than"
+    message: "Address {count} TODO/FIXME items to reduce technical debt"
+
+  security_issues:
+    threshold: 0             # Generate recommendation if >0 security issues
+    operator: "greater_than"
+    message: "Fix {count} potential security issues"
+
+  # Quality recommendations (immediate fixes)
+  auto_fixable_issues:
+    threshold: 0             # Generate fix suggestion if >0 auto-fixable
+    operator: "greater_than"
+    action: "Run: ruff check --fix ."
+    effort: "2min"
+
+  dead_functions:
+    threshold: 0             # Generate fix suggestion if >0 dead functions
+    operator: "greater_than"
+    action: "Remove {count} unused functions"
+    effort: "30min"
+
+  unused_imports:
+    threshold: 10            # Generate fix suggestion if >10 unused imports
+    operator: "greater_than"
+    action: "Clean up unused imports (automated with ruff --fix)"
+
+  type_coverage_low:
+    threshold: 80            # Generate recommendation if coverage <80%
+    operator: "less_than"
+    message: "Add type annotations to reach 80% coverage (currently {coverage}%)"
+
+  type_coverage_high:
+    threshold: 80            # Generate recommendation if coverage >80%
+    operator: "greater_than"
+    message: "Enable ty strict mode for enhanced type safety"
+
+# ============================================
+# TOOL CONFIGURATION
+# ============================================
+# Control which tools are enabled and their settings
+
+tools:
+  # cdscan tools
+  treesitter:
+    enabled: true
+    parsers:
+      - python
+      - javascript
+      - cpp
+
+  ctags:
+    enabled: true
+    type: "universal"  # universal, exuberant, auto
+
+  ripgrep:
+    enabled: true
+
+  astgrep:
+    enabled: true           # Optional tool (skip if not installed)
+    patterns:
+      - bare_except
+      - mutable_defaults
+      - console_log
+
+  # cdqa tools
+  ruff:
+    enabled: true
+    config: "pyproject.toml"  # Use project's ruff config
+
+  ty:
+    enabled: true
+    strict_mode: false
+
+  semgrep:
+    enabled: true
+    rules:                 # Semgrep rule sets to use
+      - python
+      - security
+      - best-practices
+
+  complexipy:
+    enabled: true
+    grade_thresholds:       # Cognitive complexity grade thresholds
+      A: 5
+      B: 10
+      C: 15
+      D: 20
+      F: 999
+
+  skylos:
+    enabled: true
+    confidence_threshold: 80  # Minimum confidence % to report
+
+  pattern_analyzer:
+    enabled: true
+
+# ============================================
+# EXCLUSIONS
+# ============================================
+# Files and directories to exclude from analysis
+
+exclude:
+  # Directories to exclude (matching end of path)
+  directories:
+    - ".git"
+    - "__pycache__"
+    - "node_modules"
+    - ".venv"
+    - "venv"
+    - "build"
+    - "dist"
+    - "*.egg-info"
+
+  # File patterns to exclude
+  files:
+    - "*.pyc"
+    - "*.pyo"
+    - "*.pyd"
+    - ".DS_Store"
+
+  # Specific files or paths (absolute or relative)
+  paths:
+    - "migrations/"
+    - "tests/fixtures/"
+
+# ============================================
+# CUSTOM RULES
+# ============================================
+# Define custom recommendation rules beyond the defaults.
+#
+# Each rule defines:
+#   - name: Unique identifier for the rule
+#   - condition: When to trigger (metric, operator, threshold)
+#   - message: What to display
+#   - category: Type of recommendation
+#   - severity: none, warning, error, critical
+
+custom_rules:
+  - name: "too_many_classes"
+    condition:
+      metric: "total_classes"
+      operator: "greater_than"
+      threshold: 100
+    message: "Consider modularizing: {count} classes detected"
+    category: "architecture"
+    severity: "warning"
+
+  - name: "low_test_coverage"
+    condition:
+      metric: "test_coverage_ratio"
+      operator: "less_than"
+      threshold: 0.3
+    message: "Critical: Test coverage below 30% (currently {ratio}%)"
+    category: "testing"
+    severity: "critical"
+
+# ============================================
+# SCORING (Quality Score Calculation)
+# ============================================
+# Configure how the quality score (0-100) is calculated.
+#
+# The score starts at base_score and deductions are applied
+# for each issue type, capped at max_deduction per rule.
+
+scoring:
+  # Starting score before deductions
+  base_score: 100
+
+  # Deduction rules
+  deductions:
+    linting_errors:
+      per_unit: 0.2          # Deduct 0.2 per linting error
+      max_deduction: 20       # Maximum deduction for this category
+
+    type_coverage:
+      per_unit: 0.2          # Deduct 0.2 per percentage point below 100%
+      max_deduction: 20
+
+    security_errors:
+      per_unit: 10            # Deduct 10 per security error
+      max_deduction: 50
+
+    security_warnings:
+      per_unit: 5             # Deduct 5 per security warning
+      max_deduction: 25
+
+    cognitive_complexity_over_threshold:
+      threshold: 12            # Apply only for functions over this threshold
+      per_unit: 5             # Deduct 5 per function over threshold
+      max_deduction: 30
+
+    dead_functions:
+      per_unit: 2             # Deduct 2 per dead function
+      max_deduction: 15
+
+    unused_imports:
+      per_unit: 0.5           # Deduct 0.5 per unused import
+      max_deduction: 5
+
+# ============================================
+# INTEGRATION (CI/CD, Pre-commit)
+# ============================================
+# Configure how cdreview integrates with CI/CD pipelines.
+
+integration:
+  # Fail build if quality gates fail
+  # List of severity levels: none, warning, error, critical
+  fail_on_gates:
+    - critical
+    - error
+
+  # Maximum overall quality score to pass
+  # Build fails if quality score < min_quality_score
+  min_quality_score: 70
+
+# ============================================
+# EXAMPLE CONFIGURATIONS
+# ============================================
+# Uncomment one of these examples for different use cases:
+
+# --- STRICT CI/CD Configuration ---
+# quality_gates:
+#   type_coverage:
+#     threshold: 95
+#     operator: "greater_than"
+#     severity: "critical"
+#   security_critical:
+#     threshold: 0
+#     severity: "critical"
+#
+# integration:
+#   fail_on_gates:
+#     - critical
+#     - error
+#     - warning  # Also fail on warnings
+#   min_quality_score: 85  # Higher bar
+
+# --- Development-Friendly Configuration ---
+# quality_gates:
+#   linting_errors:
+#     threshold: 100  # More lenient
+#     operator: "less_than"
+#     severity: "warning"
+#
+# integration:
+#   fail_on_gates:
+#     - critical  # Only fail on critical issues
+#   min_quality_score: 50  # Lower bar
