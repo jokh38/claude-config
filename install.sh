@@ -34,9 +34,11 @@ if [ -f "$CONFIG_DIR/settings.json" ] && [ ! -f "$CLAUDE_DIR/settings.json" ]; t
 fi
 
 echo
-echo "=== 설치 완료 ==="
+echo "=== ⚠️ 설치 완료 ==="
 echo
-echo "플러그인을 수동으로 설치해주세요:"
+echo "🔴 플러그인은 반드시 수동으로 설치해야 합니다!"
+echo
+echo "다음 명령어를 실행하세요:"
 echo "  claude plugin install claude-hud@claude-hud"
 echo "  claude plugin install claude-mem@thedotmack"
 echo "  claude plugin install prothesis@epistemic-protocols"
